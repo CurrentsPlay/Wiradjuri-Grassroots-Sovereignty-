@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiradjuri Grassroots Sovereignty</title>
+    <style>
+        /* ----- SIMPLE BOLD COLOUR SCHEME ----- */
+        :root {
+            --red: #D32F2F;
+            --yellow: #FFC107;
+            --black: #111;
+            --white: #fff;
+            --grey-light: #f5f5f5;
+            --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* ----- STICKY NAVIGATION ----- */
+        .navbar {
+            background: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            height: 60px;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--yellow);
+            text-decoration: none;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 0.2rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .nav-links a:hover {
+            background: var(--red);
+        }
+        .donate-link {
+            background: var(--yellow);
+            color: var(--black) !important;
+            font-weight: 700;
+        }
+        .donate-link:hover {
+            background: var(--red) !important;
+            color: var(--white) !important;
+        }
+
+        /* mobile toggle - simple */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+
+        /* ----- HERO (big top banner) ----- */
+        .hero {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            border-bottom: 5px solid var(--yellow);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/home/kitty53/Desktop/Wiradjuri Sovereignty Campaign/Wiradjuri Grassroots Sovereignty Website/wiradjurilogonotext2.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: auto;
+            position: relative;
+            
+        }
+        .hero h1 {
+            font-size: 4.4rem;
+            color: var(--yellow);
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 2.2rem;
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0.3rem;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .btn-red {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        .btn-red:hover {
+            background: #b71c1c;
+        }
+        .btn-yellow {
+            background: var(--yellow);
+            color: var(--black);
+            border-color: var(--yellow);
+        }
+        .btn-yellow:hover {
+            background: #ffb300;
+        }
+
+        /* ----- SECTIONS ----- */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        section:nth-child(even) {
+            background: var(--grey-light);
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            border-left: 6px solid var(--red);
+            padding-left: 1rem;
+            color: var(--black);
+        }
+        h3 {
+            margin-bottom: 0.3rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            max-width: 65ch;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.3rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .news-item {
+            background: var(--white);
+            border-left: 4px solid var(--red);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .news-date {
+            font-size: 0.8rem;
+            color: #666;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* map iframe */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 */
+            margin-top: 1rem;
+            border: 2px solid var(--black);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* contact form simple */
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 0.8rem;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .contact-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+            border-top: 5px solid var(--yellow);
+        }
+        footer a {
+            color: var(--yellow);
+        }
+
+        /* responsive nav */
+        @media (max-width: 700px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--black);
+                position: absolute;
+                top: 60px;
+                left: 0;
+                padding: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Wiradjuri Grassroots Sovereignty</a>
+            <button class="hamburger" id="menuToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#language">Language Resources</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#news">News & Events</a></li>
+                <li><a href="#map">Map</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#donate" class="donate-link">Donate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <h1>Wiradjuri Grassroots Sovereignty</h1>
+        <p>Community-led action for self-determination, culture, and Country.</p>
+        <a href="#donate" class="btn btn-red">Donate</a>
+        <a href="#about" class="btn btn-yellow">Learn More</a>
+    </header>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <h2>About</h2>
+        <p>Wiradjuri lands in Wiradjuri hands! Sovereignty was never ceded, always was, always will be.</p>
+        <p><em>Since the very first conflicts with colonial invaders the Wiradjuri nation has stood strong and unbowed in defiance of illegal and illigitimate ocupation by the english crown.</em></p>
+    </section>
+
+    <!-- ===== HISTORY ===== -->
+    <section id="history">
+        <h2>History</h2>
+        <p>A brief overview of Wiradjuri history, resistance, and the ongoing struggle for sovereignty. Colonisation never extinguished our connection to Country.</p>
+        <p><em>Add key historical milestones and stories here.</em></p>
+    </section>
+
+    <!-- ===== LANGUAGE RESOURCES ===== -->
+    <section id="language">
+        <h2>Language Resources</h2>
+        <p>Revitalising Wiradjuri language. Below are some starting points (add your own links, word lists, or PDFs).</p>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Wiradjuri Glossary</h3>
+                <p>Basic Wiradjuri word list.<a href="https://www.simonandschuster.com.au/p/Glossary-of-Wiradyuri-words">Access here</a></p>
+            </div>
+            <div class="card">
+                <h3>Wiradjuri Dictionary app</h3>
+                <p><a href="https://wcclp.com.au/wiradjuri-dictionary/">Download the app here </a></p>
+            </div>
+            <div class="card">
+                <h3>Children's Resources</h3>
+                <p>Worksheet 1<a href="https://www.sbs.com.au/learn/wp-content/uploads/2022/03/sbs_learn_wiradjuriworkbook_1_digital.pdf">Download</a></p>
+                <p>Worksheet 2<a href="https://education.nsw.gov.au/content/dam/main-education/teaching-and-learning/aec/media/documents/Wiradjuri_Languages_Week_Worksheet.pdf">Download</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESOURCES ===== -->
+    <section id="resources">
+        <h2>Resources</h2>
+        <p>Useful links, reading, and support for community members and allies. (Replace with real materials.)</p>
+        <ul style="margin-left:1.5rem;">
+            <li>Sovereignty & self-determination reading list</li>
+            <li>Cultural protocols guide</li>
+            <li>Legal support contacts</li>
+            <li>Wellbeing and healing services</li>
+        </ul>
+    </section>
+
+    <!-- ===== NEWS & EVENTS ===== -->
+    <section id="news">
+        <h2>News & Events</h2>
+        <div class="news-item">
+            <span class="news-date">27 May 2026</span>
+            <strong>Community gathering on Country</strong> – All welcome. Details coming soon.
+        </div>
+        <div class="news-item">
+            <span class="news-date">10 March 2026</span>
+            <strong>Protect our rivers</strong> – Read our latest community statement.
+        </div>
+    </section>
+
+    <!-- ===== INTERACTIVE MAP (uMap) ===== -->
+    <section id="map">
+        <h2>Interactive Map</h2>
+        <p>Points of significance and illegal 1820s land-grants across Wiradjuri Country.</p>
+        <div class="map-container">
+            <!-- uMap placeholder: sign up at umap.openstreetmap.fr, create a map, click "Embed" and paste the iframe URL here -->
+            <iframe 
+                src="https://umap.openstreetmap.fr/en/map/new/#8/-33.204222/147.810059" 
+                allowfullscreen 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <strong>wiradjurisovereignty@protonmail.com</strong> (placeholder)</p>
+        <p>Follow us on social media: 
+            <a href="https://www.facebook.com/people/Wiradjuri-Homelands/61578726845650/">Facebook</a>"
+            <a href="https://www.instagram.com/wiradjurihomelands/">Instagram</a>
+        </p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo form – connect to your email service.');">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <textarea placeholder="Your message" required></textarea>
+            <button type="submit" class="btn btn-red" style="cursor:pointer;">Send Message</button>
+        </form>
+    </section>
+
+    <!-- ===== DONATE ===== -->
+    <section id="donate">
+        <h2>Donate</h2>
+        <p>Your contribution directly supports the fight to get Wiradjuri lands back in Wiradjuri hands!</p>
+        <a href="#" class="btn btn-yellow">Donate Now (placeholder)</a>
+        <p style="margin-top:1rem;">For bank transfer details, please contact us.</p>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>Always was, always will be, Aboriginal land.</p>
+        <p>Wiradjuri Grassroots Sovereignty – placeholder site.</p>
+    </footer>
+
+    <!-- ===== SIMPLE JAVASCRIPT FOR MOBILE MENU ===== -->
+    <script>
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        // close menu when a link is clicked
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
